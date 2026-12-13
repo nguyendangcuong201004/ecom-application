@@ -22,6 +22,11 @@ public class UserController {
         this.userService = userService;
     }
 
+    @GetMapping("/api/users/{id}")
+    public User getUser(@PathVariable Long id) {
+        return userService.fetchUser(id);
+    }
+
     @GetMapping("/api/users")
     public List<User> getAllUsers() {
         return userService.fetchAllUsers();
@@ -31,11 +36,6 @@ public class UserController {
     public String createUser(@RequestBody User user) {
         userService.addUser(user);
         return "User added successfully!";
-    }
-
-    @GetMapping("/api/users/{id}")
-    public User getUser(@PathVariable Long id) {
-        return userService.fetchUser(id);
     }
 
 }
