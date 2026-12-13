@@ -10,6 +10,7 @@ import com.app.ecom_application.model.User;
 @Service
 public class UserService {
 
+    private Long nextId = 1L;
     private List<User> userList = new ArrayList<>();
 
     public List<User> fetchAllUsers() {
@@ -17,6 +18,7 @@ public class UserService {
     }
 
     public void addUser(User user) {
+        user.setId(nextId++);
         userList.add(user);
     }
 }
